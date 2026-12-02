@@ -1,0 +1,11 @@
+ROADMAP.md
+CKB Builder Handbook.pdf
+CKBuilder T&Cs - Do Duc Minh Quang.pdf
+node_modules/
+.parcel-cache/
+.parcel-cache-dev/
+.cache/
+dist/
+.next/
+target/
+out/
