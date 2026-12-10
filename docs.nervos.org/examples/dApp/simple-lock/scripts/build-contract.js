@@ -53,8 +53,9 @@ function buildContract(contractName) {
 
     // Step 2: Bundle with esbuild
     console.log("  📦 Bundling with esbuild...");
+    const esbuildBin = path.join("node_modules", ".bin", "esbuild");
     const esbuildCmd = [
-      "./node_modules/.bin/esbuild",
+      esbuildBin,
       "--platform=neutral",
       "--minify",
       "--bundle",

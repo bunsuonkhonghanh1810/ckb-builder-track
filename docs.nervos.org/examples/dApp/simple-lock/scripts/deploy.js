@@ -25,6 +25,7 @@ import spawn from "cross-spawn";
 import fs from "fs";
 import os from "os";
 import path from "path";
+import { pathToFileURL } from "url";
 
 const SUPPORTED_NETWORKS = ["devnet", "testnet"];
 const DEPLOYMENT_SOURCE = "deployment/scripts.json";
@@ -398,6 +399,6 @@ function main() {
 }
 
 // Run main function if this script is executed directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
 }

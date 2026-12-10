@@ -4,3 +4,4 @@ This repository documents my weekly learning progress, smart contract experiment
 
 ## Weekly Reports
 - [Week 1 report](reports/week-01.md) ([evidence](evidence/week-01/README.md))
+- [Week 2 report](reports/week-02.md) ([evidence](evidence/week-02/README.md))
