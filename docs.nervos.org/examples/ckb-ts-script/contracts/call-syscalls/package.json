@@ -7,7 +7,7 @@
   "sideEffects": false,
   "scripts": {
     "start": "ckb-debugger --read-file ../../dist/call-syscalls.bc --bin ../../deps/ckb-js-vm -- -r",
-    "build": "mkdir -p dist && cp src/index.js dist/ && ckb-debugger --read-file dist/index.js --bin node_modules/ckb-testtool/src/unittest/defaultScript/ckb-js-vm -- -c dist/index.bc",
+    "build": "node -e \"require('fs').mkdirSync('dist',{recursive:true});require('fs').copyFileSync('src/index.js','dist/index.js')\" && ckb-debugger --read-file dist/index.js --bin node_modules/ckb-testtool/src/unittest/defaultScript/ckb-js-vm -- -c dist/index.bc",
     "format": "prettier --write .",
     "check:format": "prettier --check .",
     "clean": "echo noclean"

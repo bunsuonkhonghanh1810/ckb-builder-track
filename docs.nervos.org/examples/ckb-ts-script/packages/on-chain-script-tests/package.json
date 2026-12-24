@@ -9,7 +9,7 @@
   "module": "./dist/index.js",
   "scripts": {
     "format": "prettier --write .",
-    "test": "NODE_OPTIONS='--no-warnings' jest --maxWorkers=1",
+    "test": "jest --maxWorkers=1",
     "clean": "rimraf dist/*"
   },
   "devDependencies": {

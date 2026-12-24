@@ -12,7 +12,7 @@ const SCRIPT_SIMPLE_PRINT_ARGS = readFileSync(
 );
 const SCRIPT_FIB = readFileSync("../../contracts/fib/dist/index.bc");
 
-test("hello-world success", () => {
+test("hello-world min-100-ckb output guard success", () => {
   const resource = Resource.default();
   const tx = Transaction.default();
   const lockScript = createJSScript(
@@ -22,19 +22,38 @@ test("hello-world success", () => {
     "0x",
   );
 
-  // mock a input cell with the created script as lock script
   const inputCell = resource.mockCell(lockScript);
+  const outputCell = Resource.createCellOutput(lockScript);
+  outputCell.capacity = 100n * 100_000_000n;
 
-  // add input cell to the transaction
   tx.inputs.push(Resource.createCellInput(inputCell));
-  // add output cell to the transaction
-  tx.outputs.push(Resource.createCellOutput(lockScript));
-  // add output data to the transaction
+  tx.outputs.push(outputCell);
   tx.outputsData.push(hexFrom("0x"));
 
-  // verify the transaction
   const verifier = Verifier.from(resource, tx);
   verifier.verifySuccess(true);
+});
+
+test("hello-world rejects output under 100 CKB with exit code 10", () => {
+  const resource = Resource.default();
+  const tx = Transaction.default();
+  const lockScript = createJSScript(
+    resource,
+    tx,
+    hexFrom(SCRIPT_HELLO_WORLD),
+    "0x",
+  );
+
+  const inputCell = resource.mockCell(lockScript);
+  const outputCell = Resource.createCellOutput(lockScript);
+  outputCell.capacity = 61n * 100_000_000n;
+
+  tx.inputs.push(Resource.createCellInput(inputCell));
+  tx.outputs.push(outputCell);
+  tx.outputsData.push(hexFrom("0x"));
+
+  const verifier = Verifier.from(resource, tx);
+  verifier.verifyFailure(10, true);
 });
 
 test("simple-print-args success", () => {
