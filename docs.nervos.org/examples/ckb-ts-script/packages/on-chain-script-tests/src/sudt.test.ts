@@ -178,3 +178,36 @@ test("sudt owner", () => {
   const verifier = Verifier.from(resource, tx);
   verifier.verifySuccess(true);
 });
+
+test("sudt full burn to plain cell reclaims capacity", () => {
+  const resource = Resource.default();
+  const tx = Transaction.default();
+  const lockScript = createScript(
+    resource,
+    tx,
+    hexFrom(SCRIPT_ALWAYS_SUCCESS),
+    "0x01",
+  );
+  const sudtScript = createJSScript(
+    resource,
+    tx,
+    hexFrom(SCRIPT_SUDT),
+    "0x000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+  );
+
+  const tokenCell1 = resource.mockCell(lockScript, sudtScript, bigintToHex(100n));
+  tokenCell1.cellOutput.capacity = 142n * 100_000_000n;
+  const tokenCell2 = resource.mockCell(lockScript, sudtScript, bigintToHex(50n));
+  tokenCell2.cellOutput.capacity = 142n * 100_000_000n;
+
+  tx.inputs.push(Resource.createCellInput(tokenCell1));
+  tx.inputs.push(Resource.createCellInput(tokenCell2));
+
+  const reclaimedCell = Resource.createCellOutput(lockScript);
+  reclaimedCell.capacity = 284n * 100_000_000n;
+  tx.outputs.push(reclaimedCell);
+  tx.outputsData.push(hexFrom("0x"));
+
+  const verifier = Verifier.from(resource, tx);
+  verifier.verifySuccess(true);
+});
